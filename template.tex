@@ -1,0 +1,160 @@
+% =============================================================
+% DSA Assignment Template
+% Usage: latexmk -pdf dsa-assignment-template.tex
+% =============================================================
+\documentclass[11pt, a4paper]{article}
+
+% --- Core math ---
+\usepackage{amsmath, amssymb, amsthm}
+
+% --- Pseudocode (pick ONE of these two styles, comment the other) ---
+\usepackage[ruled, lined, linesnumbered]{algorithm2e}
+% \usepackage{algorithm, algorithmicx, algpseudocode}  % alternative style
+
+% --- Quality of life ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+
+% --- Header/footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{COMP0000 --- Data Structures \& Algorithms}  % change to your course code
+\rhead{Your Name --- z0000000}                       % change to your name/ID
+\cfoot{\thepage}
+
+% --- Theorem-like environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% --- Handy shortcuts (add your own as needed) ---
+\newcommand{\BigO}{\mathcal{O}}
+\newcommand{\BigOmega}{\Omega}
+\newcommand{\BigTheta}{\Theta}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+
+% =============================================================
+\title{Assignment 1: [Title]}
+\author{Your Name \\ \texttt{your.email@uni.edu.au}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =============================================================
+% QUESTION 1 — Complexity analysis example
+% =============================================================
+\section*{Question 1}
+
+We claim the running time of \texttt{FooSort} is $\BigO(n \log n)$.
+
+\begin{proof}
+The outer loop runs $n$ times. On each iteration the inner loop
+performs a binary search over a sorted subarray of length at most $n$,
+which takes $\BigO(\log n)$ time. Therefore the total work is
+\[
+    \sum_{i=1}^{n} \BigO(\log n) = \BigO(n \log n).
+\]
+\end{proof}
+
+
+% =============================================================
+% QUESTION 2 — Recurrence example
+% =============================================================
+\section*{Question 2}
+
+Consider the recurrence
+\[
+    T(n) =
+    \begin{cases}
+        1                          & \text{if } n = 1, \\
+        2\,T\!\left(\floor{n/2}\right) + \BigO(n) & \text{if } n > 1.
+    \end{cases}
+\]
+
+By the Master Theorem (case 2, $a = 2$, $b = 2$, $f(n) = \BigO(n)$),
+we get $T(n) = \BigTheta(n \log n)$.
+
+
+% =============================================================
+% QUESTION 3 — Pseudocode example
+% =============================================================
+\section*{Question 3}
+
+\begin{algorithm}[H]
+    \caption{MergeSort($A$, $l$, $r$)}
+    \KwIn{Array $A[l \ldots r]$}
+    \KwOut{$A$ sorted in non-decreasing order}
+    \If{$l < r$}{
+        $m \gets \floor{(l + r) / 2}$\;
+        MergeSort($A$, $l$, $m$)\;
+        MergeSort($A$, $m+1$, $r$)\;
+        Merge($A$, $l$, $m$, $r$)\;
+    }
+\end{algorithm}
+
+
+% =============================================================
+% QUESTION 4 — Induction proof skeleton
+% =============================================================
+\section*{Question 4}
+
+\begin{claim}
+For all $n \geq 1$, $\displaystyle\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$.
+\end{claim}
+
+\begin{proof}
+We proceed by induction on $n$.
+
+\textbf{Base case} ($n = 1$):
+$\sum_{i=1}^{1} i = 1 = \frac{1 \cdot 2}{2}$. \checkmark
+
+\textbf{Inductive step}:
+Assume the claim holds for some $k \geq 1$, i.e.\
+$\sum_{i=1}^{k} i = \frac{k(k+1)}{2}$.
+Then
+\[
+    \sum_{i=1}^{k+1} i
+    = \left(\sum_{i=1}^{k} i\right) + (k+1)
+    = \frac{k(k+1)}{2} + (k+1)
+    = \frac{(k+1)(k+2)}{2},
+\]
+which is exactly the claim for $n = k+1$.
+\end{proof}
+
+
+% =============================================================
+% QUESTION 5 — Graph / tree description (no diagram, just math)
+% =============================================================
+\section*{Question 5}
+
+Let $G = (V, E)$ be an undirected graph with $|V| = n$ and $|E| = m$.
+Using adjacency-list representation, BFS runs in $\BigO(n + m)$ time
+and $\BigO(n)$ auxiliary space.
+
+
+% =============================================================
+% Scratch area — delete before submission
+% =============================================================
+% Useful symbols cheat-sheet:
+%   $\BigO(n)$      $\BigOmega(n)$    $\BigTheta(n)$
+%   $\log n$        $\log_2 n$        $\ln n$
+%   $\sum_{i=0}^{n}$   $\prod_{i=1}^{n}$
+%   $\floor{x}$     $\ceil{x}$
+%   $\leq$  $\geq$  $\neq$  $\approx$  $\implies$  $\iff$
+%   $\in$   $\notin$ $\subseteq$  $\cup$  $\cap$
+%   $\infty$  $\emptyset$  $\forall$  $\exists$
+%   $\mathbb{N}$  $\mathbb{Z}$  $\mathbb{R}$
+
+\end{document}
